@@ -370,26 +370,24 @@ def run_sysid(
 ) -> dict[str, Any]:
     """Execute full Phase 4A-4D SysID pipeline and optionally write JSON report."""
     log_path = Path(log_dir)
-    s4 = load_and_align_session(_find_session_csv(log_path, "session_004"))
-    s5 = load_and_align_session(_find_session_csv(log_path, "session_005"))
-    s6 = load_and_align_session(_find_session_csv(log_path, "session_006"))
-    s12 = load_and_align_session(_find_session_csv(log_path, "session_012"))
+    s2 = load_and_align_session(_find_session_csv(log_path, "session_002"))
+    s3 = load_and_align_session(_find_session_csv(log_path, "session_003"))
+    s7 = load_and_align_session(_find_session_csv(log_path, "session_007"))
 
-    params = s12["metadata"].get("params", {})
+    params = s7["metadata"].get("params", {})
     tp = float(params.get("TP", 1.275))
     run_db_l = float(params.get("DBLR", 24.0))
     run_db_r = float(params.get("DBRR", 22.0))
 
-    timing_report = {s["name"]: s["timing"] for s in (s4, s5, s6, s12)}
-    passive_fit = fit_passive_chassis_physics([s4, s5], target_pitch_deg=tp)
+    timing_report = {s["name"]: s["timing"] for s in (s2, s3, s7)}
+    passive_fit = fit_passive_chassis_physics([s2, s3], target_pitch_deg=tp)
     active_fit = fit_active_motor_and_latency(
-        s12, target_pitch_deg=tp, run_db_l=run_db_l, run_db_r=run_db_r
+        s7, target_pitch_deg=tp, run_db_l=run_db_l, run_db_r=run_db_r
     )
     noise_fit = measure_sensor_noise(
         [
-            ("still_s004", s4, slice(0, 80)),
-            ("still_s005", s5, slice(0, 70)),
-            ("motor_hum_s006", s6, slice(30, 190)),
+            ("still_s002", s2, slice(0, 80)),
+            ("still_s003", s3, slice(0, 70)),
         ]
     )
 

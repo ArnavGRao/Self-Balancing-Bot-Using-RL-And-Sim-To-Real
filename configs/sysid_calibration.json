@@ -1,6 +1,6 @@
 {
   "phase_4a_timing": {
-    "session_004_PASSIVE_DROP_20261223_172007.csv": {
+    "session_002_PASSIVE_DROP_20261223_172007.csv": {
       "samples": 270,
       "duration_s": 2.69,
       "effective_hz": 99.99,
@@ -8,7 +8,7 @@
       "dt_us_max": 10002.0,
       "dropped_packets": 0
     },
-    "session_005_PASSIVE_DROP_20261223_172025.csv": {
+    "session_003_PASSIVE_DROP_20261223_172025.csv": {
       "samples": 200,
       "duration_s": 1.99,
       "effective_hz": 99.99,
@@ -16,15 +16,7 @@
       "dt_us_max": 10002.0,
       "dropped_packets": 0
     },
-    "session_006_ACTIVE_RL_20261223_172102.csv": {
-      "samples": 197,
-      "duration_s": 1.96,
-      "effective_hz": 100.0,
-      "dt_us_mean": 10000.36,
-      "dt_us_max": 10002.0,
-      "dropped_packets": 0
-    },
-    "session_012_ACTIVE_RL_20261223_173351.csv": {
+    "session_007_ACTIVE_RL_20261223_173351.csv": {
       "samples": 601,
       "duration_s": 6.0,
       "effective_hz": 100.0,
@@ -44,7 +36,7 @@
     "ratio_vs_urdf": 0.273,
     "segments": [
       {
-        "session": "session_004_PASSIVE_DROP_20261223_172007.csv",
+        "session": "session_002_PASSIVE_DROP_20261223_172007.csv",
         "steps": 22,
         "pitch_start_deg": -17.79,
         "pitch_end_deg": -37.82,
@@ -52,7 +44,7 @@
         "gyro_rmse_dps": 18.4
       },
       {
-        "session": "session_005_PASSIVE_DROP_20261223_172025.csv",
+        "session": "session_003_PASSIVE_DROP_20261223_172025.csv",
         "steps": 22,
         "pitch_start_deg": -19.06,
         "pitch_end_deg": -37.21,
@@ -62,7 +54,7 @@
     ]
   },
   "phase_4c_active_motor_latency": {
-    "session": "session_012_ACTIVE_RL_20261223_173351.csv",
+    "session": "session_007_ACTIVE_RL_20261223_173351.csv",
     "best_delay_steps": 1,
     "best_delay_ms": 10,
     "lag_sweep": [
@@ -132,8 +124,8 @@
   "phase_4d_sensor_noise": {
     "windows": [
       {
-        "label": "still_s004",
-        "session": "session_004_PASSIVE_DROP_20261223_172007.csv",
+        "label": "still_s002",
+        "session": "session_002_PASSIVE_DROP_20261223_172007.csv",
         "samples": 80,
         "accel_pitch_std_deg": 0.2843,
         "filtered_pitch_std_deg": 0.0404,
@@ -141,22 +133,13 @@
         "gyro_yaw_std_dps": 0.3168
       },
       {
-        "label": "still_s005",
-        "session": "session_005_PASSIVE_DROP_20261223_172025.csv",
+        "label": "still_s003",
+        "session": "session_003_PASSIVE_DROP_20261223_172025.csv",
         "samples": 70,
         "accel_pitch_std_deg": 0.2643,
         "filtered_pitch_std_deg": 0.0607,
         "gyro_pitch_std_dps": 0.6464,
         "gyro_yaw_std_dps": 0.2912
-      },
-      {
-        "label": "motor_hum_s006",
-        "session": "session_006_ACTIVE_RL_20261223_172102.csv",
-        "samples": 160,
-        "accel_pitch_std_deg": 0.1747,
-        "filtered_pitch_std_deg": 0.0275,
-        "gyro_pitch_std_dps": 0.2363,
-        "gyro_yaw_std_dps": 0.1081
       }
     ],
     "max_accel_pitch_std_deg": 0.2843,

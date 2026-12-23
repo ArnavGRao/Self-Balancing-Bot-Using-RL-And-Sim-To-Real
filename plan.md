@@ -52,11 +52,11 @@ Build rl_logger.py, collect passive drop and motor deadband logs, and record tet
 - [x] Verify no Bluetooth packet drops occur at 100 Hz (or switch to high-baud USB Serial logging if Bluetooth drops rows).
 
 ### Sub-Phase 3B: Passive & Actuator Bench Logs (for World Calibration)
-- [x] Record passive free-fall / gentle drop logs (motors disarmed, starting from 10°–20° tilt) to measure real chassis inertia and CoM height. *(Logged `session_004` & `session_005`, 100.0 Hz, 0 drops.)*
+- [x] Record passive free-fall / gentle drop logs (motors disarmed, starting from 10°–20° tilt) to measure real chassis inertia and CoM height. *(Logged `session_002` & `session_003`, 100.0 Hz, 0 drops.)*
 - [x] Record step-response and deadband-ramp logs (both lifted and on the floor) to measure exact left/right starting PWM (stiction breakaway), running PWM, and wheel acceleration curves. *(Deadbands persisted in `rl_params.json`: L `94/24`, R `82/22`.)*
 
 ### Sub-Phase 3C: Tethered v1 Balancing Runs
-- [x] Attach a loose safety string to the chassis and run the v1 RL policy on the floor while logging full 100 Hz telemetry (raw IMU, filtered pitch, RL observations, raw RL action, post-slew/post-deadband signed PWM, and per-step encoder deltas). *(Logged `session_012` post-`SIGN=-1` feedback fix: balanced full 6.00 s at 100.0 Hz, 0 drops, 0 trips.)*
+- [x] Attach a loose safety string to the chassis and run the v1 RL policy on the floor while logging full 100 Hz telemetry (raw IMU, filtered pitch, RL observations, raw RL action, post-slew/post-deadband signed PWM, and per-step encoder deltas). *(Logged `session_007` post-`SIGN=-1` feedback fix: balanced full 6.00 s at 100.0 Hz, 0 drops, 0 trips.)*
 - [x] Note specific real-world failure modes (e.g., high-frequency stiction jitter around upright, slow drift, delayed recovery, or sudden yaw spin). *(Observed ~3.3 Hz oscillation, -4.44° mean pitch offset, and L/R asymmetry causing -14.0 dps mean yaw.)*
 
 ## Phase 4: World Calibration (System Identification / SysID)
