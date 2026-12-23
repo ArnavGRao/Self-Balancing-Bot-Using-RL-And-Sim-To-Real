@@ -141,22 +141,22 @@ extern int left_run_db;
 extern int right_start_db;
 extern int right_run_db;
 
-inline Wheel wheel_l = {
+static Wheel wheel_l = {
     PIN_MOTOR_ENA, PIN_MOTOR_IN1, PIN_MOTOR_IN2, true,
     &left_start_db, &left_run_db, 0.0f, 0, 0, 0,
     0, 0, 1, 0, 0, 0, 0, 0.0f, 0};
 
-inline Wheel wheel_r = {
+static Wheel wheel_r = {
     PIN_MOTOR_ENB, PIN_MOTOR_IN3, PIN_MOTOR_IN4, true,
     &right_start_db, &right_run_db, 0.0f, 0, 0, 0,
     0, 0, 1, 0, 0, 0, 0, 0.0f, 0};
 
-inline void IRAM_ATTR isrEncoderL() {
+static void IRAM_ATTR isrEncoderL() {
   wheel_l.enc_abs_pulses++;
   wheel_l.enc_signed_pulses += wheel_l.enc_dir;
 }
 
-inline void IRAM_ATTR isrEncoderR() {
+static void IRAM_ATTR isrEncoderR() {
   wheel_r.enc_abs_pulses++;
   wheel_r.enc_signed_pulses += wheel_r.enc_dir;
 }
