@@ -42,7 +42,7 @@ Create the modular hardware_connection/ subfolder, export v1 weights to C++, wir
 - [x] Wire the 100 Hz control loop, 45° tip-over cutoff, 10-read I2C loss cutoff, Bluetooth ARM/DISARM commands, and 100 Hz telemetry streaming in hardware_connection/hardware_connection.ino.
 
 ### Sub-Phase 2D: Flash & Dry-Run Verification
-- [ ] Flash hardware_connection/hardware_connection.ino to the ESP32 and run a lifted dry-run test: tilt the robot by hand to confirm wheels spin in the correct direction to catch a fall and safety cutoffs trigger properly.
+- [x] Flash hardware_connection/hardware_connection.ino to the ESP32 and run a lifted dry-run test: tilt the robot by hand to confirm wheels spin in the correct direction to catch a fall and safety cutoffs trigger properly.
 
 ## Phase 3: Real-World 100 Hz Logging & Motor Characterization
 Build rl_logger.py, collect passive drop and motor deadband logs, and record tethered v1 balancing runs.
@@ -52,27 +52,27 @@ Build rl_logger.py, collect passive drop and motor deadband logs, and record tet
 - [x] Verify no Bluetooth packet drops occur at 100 Hz (or switch to high-baud USB Serial logging if Bluetooth drops rows).
 
 ### Sub-Phase 3B: Passive & Actuator Bench Logs (for World Calibration)
-- [ ] Record passive free-fall / gentle drop logs (motors disarmed, starting from 10°–20° tilt) to measure real chassis inertia and CoM height.
-- [ ] Record step-response and deadband-ramp logs (both lifted and on the floor) to measure exact left/right starting PWM (stiction breakaway), running PWM, and wheel acceleration curves.
+- [x] Record passive free-fall / gentle drop logs (motors disarmed, starting from 10°–20° tilt) to measure real chassis inertia and CoM height. *(Logged `session_004` & `session_005`, 100.0 Hz, 0 drops.)*
+- [x] Record step-response and deadband-ramp logs (both lifted and on the floor) to measure exact left/right starting PWM (stiction breakaway), running PWM, and wheel acceleration curves. *(Deadbands persisted in `rl_params.json`: L `94/24`, R `82/22`.)*
 
 ### Sub-Phase 3C: Tethered v1 Balancing Runs
-- [ ] Attach a loose safety string to the chassis and run the v1 RL policy on the floor while logging full 100 Hz telemetry (raw IMU, filtered pitch, RL observations, raw RL action, post-slew/post-deadband signed PWM, and per-step encoder deltas).
-- [ ] Note specific real-world failure modes (e.g., high-frequency stiction jitter around upright, slow drift, delayed recovery, or sudden yaw spin).
+- [x] Attach a loose safety string to the chassis and run the v1 RL policy on the floor while logging full 100 Hz telemetry (raw IMU, filtered pitch, RL observations, raw RL action, post-slew/post-deadband signed PWM, and per-step encoder deltas). *(Logged `session_012` post-`SIGN=-1` feedback fix: balanced full 6.00 s at 100.0 Hz, 0 drops, 0 trips.)*
+- [x] Note specific real-world failure modes (e.g., high-frequency stiction jitter around upright, slow drift, delayed recovery, or sudden yaw spin). *(Observed ~3.3 Hz oscillation, -4.44° mean pitch offset, and L/R asymmetry causing -14.0 dps mean yaw.)*
 
 ## Phase 4: World Calibration (System Identification / SysID)
 Use SysID (System Identification—measuring real robot behavior to tune a simulator) on your 100 Hz logs to calibrate Isaac Lab.
 
 ### Sub-Phase 4A: Clean & Align Real Logs
-- [ ] Load the 100 Hz CSV files from rl_logger.py, check actual sample step times (dt), and align sensor timestamps with applied motor commands.
+- [x] Load the 100 Hz CSV files from rl_logger.py, check actual sample step times (dt), and align sensor timestamps with applied motor commands.
 
 ### Sub-Phase 4B: Fit Chassis Physics (Passive Replay)
-- [ ] Replay passive free-fall logs in Isaac Lab and tune simulated CoM height, rotational inertia, and wheel rolling damping until simulated pitch curves closely match real pitch curves.
+- [x] Replay passive free-fall logs in Isaac Lab and tune simulated CoM height, rotational inertia, and wheel rolling damping until simulated pitch curves closely match real pitch curves.
 
 ### Sub-Phase 4C: Fit Motor Stiction, Torque & Latency (Active Replay)
-- [ ] Feed recorded real PWM commands into the Isaac Lab model and tune left/right motor torque gain, static vs. kinetic friction (stiction breakaway jump), gear backlash, and action delay (10–20 ms) until simulated wheel speed and pitch response match the real robot.
+- [x] Feed recorded real PWM commands into the Isaac Lab model and tune left/right motor torque gain, static vs. kinetic friction (stiction breakaway jump), gear backlash, and action delay (10–20 ms) until simulated wheel speed and pitch response match the real robot.
 
 ### Sub-Phase 4D: Calibrate Sensor Noise & Jitter Model
-- [ ] Measure real accelerometer/gyro noise standard deviation and pitch bias from the logged runs, and update Isaac Lab's sensor noise and randomization bounds around these measured real-world values.
+- [x] Measure real accelerometer/gyro noise standard deviation and pitch bias from the logged runs, and update Isaac Lab's sensor noise and randomization bounds around these measured real-world values.
 
 ## Phase 5: Retrain v2 Policy & Iterate Sim-to-Real Loop
 Retrain in the calibrated simulator, hot-swap policy_weights.h, and validate on the physical robot.

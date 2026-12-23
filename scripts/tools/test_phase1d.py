@@ -55,18 +55,30 @@ def test_domain_randomizer_bounds_and_runtime_ops() -> None:
     dr = DomainRandomizer(num_envs=64, cfg=cfg, seed=7)
     dr.sample_reset(curriculum_scale=1.0)
 
-    assert np.all((dr.mass_scale >= 0.90) & (dr.mass_scale <= 1.10))
-    assert np.all((dr.com_shift_m >= -0.008) & (dr.com_shift_m <= 0.008))
-    assert np.all((dr.motor_scales >= 0.82) & (dr.motor_scales <= 1.18))
-    assert np.all((dr.battery_sag >= 0.85) & (dr.battery_sag <= 1.00))
-    assert np.all((dr.deadband_residual_pwm >= 0.0) & (dr.deadband_residual_pwm <= 4.0))
-    assert np.all((dr.floor_static_friction >= 0.4) & (dr.floor_static_friction <= 1.2))
+    assert np.all((dr.mass_scale >= cfg.mass_scale_range[0]) & (dr.mass_scale <= cfg.mass_scale_range[1]))
+    assert np.all((dr.com_shift_m >= cfg.com_shift_m_range[0]) & (dr.com_shift_m <= cfg.com_shift_m_range[1]))
+    assert np.all(
+        (dr.motor_scales >= cfg.motor_torque_scale_range[0])
+        & (dr.motor_scales <= cfg.motor_torque_scale_range[1])
+    )
+    assert np.all((dr.battery_sag >= cfg.battery_sag_range[0]) & (dr.battery_sag <= cfg.battery_sag_range[1]))
+    assert np.all(
+        (dr.deadband_residual_pwm >= cfg.deadband_residual_pwm_range[0])
+        & (dr.deadband_residual_pwm <= cfg.deadband_residual_pwm_range[1])
+    )
+    assert np.all(
+        (dr.floor_static_friction >= cfg.static_friction_range[0])
+        & (dr.floor_static_friction <= cfg.static_friction_range[1])
+    )
     assert np.all(dr.floor_dynamic_friction <= dr.floor_static_friction)
     assert np.all(
-        (dr.pitch_bias_rad >= -math.radians(2.0) - 1e-6)
-        & (dr.pitch_bias_rad <= math.radians(2.0) + 1e-6)
+        (dr.pitch_bias_rad >= cfg.pitch_bias_range_rad[0] - 1e-6)
+        & (dr.pitch_bias_rad <= cfg.pitch_bias_range_rad[1] + 1e-6)
     )
-    assert np.all((dr.action_delay_steps >= 1) & (dr.action_delay_steps <= 2))
+    assert np.all(
+        (dr.action_delay_steps >= cfg.action_delay_steps_range[0])
+        & (dr.action_delay_steps <= cfg.action_delay_steps_range[1])
+    )
 
     # Zero curriculum scale keeps everything nominal
     dr.sample_reset(curriculum_scale=0.0)
