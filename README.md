@@ -10,13 +10,15 @@ The workflow is a loop: train in simulation, test in a second simulator (**Gazeb
 
 ### Simulation Demo (Gazebo Harmonic)
 
-<!-- Embed or link the simulation demo video here -->
-*Simulation demo video coming soon.*
+<video src="demonstration_videos/simBot.mp4" controls width="100%"></video>
+
+*[Watch / download `simBot.mp4`](demonstration_videos/simBot.mp4)*
 
 ### Real Robot Demo (ESP32 + `v3_ppo_calibrated`)
 
-<!-- Embed or link the physical robot demo video here -->
-*Real robot demo video coming soon.*
+<video src="demonstration_videos/realBot.mp4" controls width="100%"></video>
+
+*[Watch / download `realBot.mp4`](demonstration_videos/realBot.mp4)*
 
 ---
 
