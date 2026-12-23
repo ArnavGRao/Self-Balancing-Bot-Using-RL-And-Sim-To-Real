@@ -113,19 +113,19 @@ def test_sysid_calibration_json_and_calibrated_isaac_lab_defaults() -> None:
     assert 15.0 < p4b["passive_wn2_rad_s2"] < 150.0
     assert all(seg["pitch_rmse_deg"] < 5.0 for seg in p4b["segments"])
 
-    assert NOMINAL_FULL_SCALE_TORQUE_NM == 0.19
+    assert NOMINAL_FULL_SCALE_TORQUE_NM == 0.22
 
     dr_cfg = DomainRandomizationCfg()
-    assert dr_cfg.motor_torque_scale_range == (0.72, 1.22)
-    assert dr_cfg.joint_friction_range == (0.005, 0.025)
-    assert dr_cfg.joint_damping_range == (0.002, 0.010)
-    assert dr_cfg.deadband_residual_pwm_range == (0.0, 10.0)
-    assert np.isclose(dr_cfg.pitch_bias_range_rad[0], -math.radians(5.0))
-    assert np.isclose(dr_cfg.pitch_bias_range_rad[1], math.radians(5.0))
+    assert dr_cfg.motor_torque_scale_range == (0.78, 1.20)
+    assert dr_cfg.joint_friction_range == (0.002, 0.015)
+    assert dr_cfg.joint_damping_range == (0.001, 0.006)
+    assert dr_cfg.deadband_residual_pwm_range == (0.0, 6.0)
+    assert np.isclose(dr_cfg.pitch_bias_range_rad[0], -math.radians(2.5))
+    assert np.isclose(dr_cfg.pitch_bias_range_rad[1], math.radians(2.5))
     assert dr_cfg.action_delay_steps_range == (1, 2)
 
     rw_cfg = RewardWeightsCfg()
     assert rw_cfg.position_bonus_weight == 1.5
     assert rw_cfg.position_sigma_m == 0.15
     assert rw_cfg.position_penalty_weight == -1.0
-    assert rw_cfg.action_rate_penalty_weight == -0.45
+    assert rw_cfg.action_rate_penalty_weight == -0.35

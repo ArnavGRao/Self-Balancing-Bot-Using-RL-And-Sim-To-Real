@@ -21,7 +21,7 @@ class RewardWeightsCfg:
     position_sigma_m: float = 0.15
     position_penalty_weight: float = -1.0
     position_penalty_max_m: float = 1.0
-    action_rate_penalty_weight: float = -0.45
+    action_rate_penalty_weight: float = -0.35
     action_l2_penalty_weight: float = -0.01
     tip_over_penalty: float = -50.0
 

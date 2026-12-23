@@ -43,8 +43,8 @@ WHEEL_JOINTS: tuple[str, str] = (LEFT_WHEEL_JOINT, RIGHT_WHEEL_JOINT)
 # Applying (+1.0, -1.0) drives both wheels toward +Y for positive shared command.
 WHEEL_DRIVE_SIGNS: tuple[float, float] = (1.0, -1.0)
 
-# Calibrated BO geared motor torque ceiling at full 255 PWM (Phase 4 SysID on session_012: pitch-fit 0.194 Nm, L/R avg 0.183 Nm)
-NOMINAL_FULL_SCALE_TORQUE_NM: float = 0.19
+# Conservative calibrated BO geared motor torque ceiling at full 255 PWM (v3: halfway between nominal 0.25 and SysID 0.19)
+NOMINAL_FULL_SCALE_TORQUE_NM: float = 0.22
 NOMINAL_MAX_WHEEL_VEL_RAD_S: float = 30.0
 
 
