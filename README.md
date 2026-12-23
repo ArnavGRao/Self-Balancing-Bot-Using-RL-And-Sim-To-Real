@@ -70,9 +70,9 @@ flowchart TD
 
 1. **Train in simulation (v1):** We load the 3D robot model into **Isaac Lab** and let `1,536` virtual copies practice balancing on a Google Colab GPU (headless mode). Random things like weight, floor grip, and small bumps change each round so the robot learns to stay upright under imperfect conditions. When it finishes, we test the saved brain in a second simulator (**Gazebo Harmonic**) locally to make sure it really balances.
 2. **Put it on the ESP32:** We turn the trained brain into plain C++ numbers (`policy_weights.h`) and double-check that the C++ math gives the exact same answer as Python. Then we upload it to the ESP32 chip on the real robot.
-3. **Test and record real data:** We run free-fall drop tests (motors off), wheel start tests, and floor balancing runs with a loose safety string attached. The robot sends live sensor and motor readings over Bluetooth **100 times per second** to `rl_logger.py`, which saves them to files.
+3. **Test and record real data:** We run free-fall drop tests (motors off), wheel start tests, and floor balancing runs with a loose safety string attached. If the robot still needs improvement, the live sensor and motor readings recorded over Bluetooth (**100 times per second**) by `rl_logger.py` are used to improve the simulator.
 4. **Tune the simulator (SysID):** `sysid_calibrate.py` reads those real recordings and measures how the physical robot actually falls, how strong each motor is, how much delay there is, and how noisy the sensors are.
-5. **Retrain and repeat (v2 → v3):** We plug those real-world numbers back into Isaac Lab (shown by the dashed arrow) and train a better brain that matches the real robot much more closely.
+5. **Retrain and repeat (`v2` → `v3`), then keep the final model:** We plug those real-world numbers back into Isaac Lab (shown by the dashed arrow) and train a better brain that matches the real robot more closely. Once the robot balances stably on the floor, we exit the loop and keep that brain as the **Final Model (`v3_ppo_calibrated`)**.
 
 ---
 
