@@ -152,6 +152,9 @@ def test_phase2c_drivers_and_safety_layers_complete() -> None:
         "EVENT:TRIP:STALL",
         "policy_forward(obs_history.data())",
         "driveFromRLAction(",
+        "action_sign * avg_wheel_speed_rad_s",
+        "driveFromRLAction(action_sign * raw_action",
+        "prev_rl_action = raw_action;",
         "obs_history.push(",
         "emitLogRow(",
         "CAL_GYRO",
@@ -159,3 +162,4 @@ def test_phase2c_drivers_and_safety_layers_complete() -> None:
         "TEST_DB:",
     ):
         assert item in ino_text
+    assert "last_rl_action = action_sign * policy_forward" not in ino_text

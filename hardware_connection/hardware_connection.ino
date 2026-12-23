@@ -237,11 +237,12 @@ void loop() {
       return;
     }
 
-    // 2. Encoder velocity + cumulative integrated wheel displacement
+    // 2. Encoder velocity + cumulative integrated wheel displacement (in policy-frame sign)
     wheel_l.updateSpeed(dt_s);
     wheel_r.updateSpeed(dt_s);
     avg_wheel_speed_rad_s = 0.5f * (wheel_l.speed_rad_s + wheel_r.speed_rad_s);
-    est_pos_m += avg_wheel_speed_rad_s * WHEEL_RADIUS_M * dt_s;
+    const float policy_wheel_speed_rad_s = action_sign * avg_wheel_speed_rad_s;
+    est_pos_m += policy_wheel_speed_rad_s * WHEEL_RADIUS_M * dt_s;
     est_pos_m = constrain(est_pos_m, -3.0f, 3.0f);
 
     // 3. Push 5D observation into history buffer
@@ -250,7 +251,7 @@ void loop() {
     const float step_obs[POLICY_STEP_OBS_DIM] = {
         pitch_rad,
         pitch_vel_rad_s,
-        avg_wheel_speed_rad_s,
+        policy_wheel_speed_rad_s,
         prev_rl_action,
         est_pos_m};
     obs_history.push(step_obs);
@@ -279,9 +280,10 @@ void loop() {
       }
 
       // 6. RL policy forward pass + motor drive (slew + PWM cap + deadbands + kick)
-      last_rl_action = action_sign * policy_forward(obs_history.data());
-      driveFromRLAction(last_rl_action, pwm_max, now_ms, motors_armed, safety_tripped);
-      prev_rl_action = last_rl_action;
+      const float raw_action = policy_forward(obs_history.data());
+      last_rl_action = raw_action;
+      driveFromRLAction(action_sign * raw_action, pwm_max, now_ms, motors_armed, safety_tripped);
+      prev_rl_action = raw_action;
     } else {
       last_rl_action = 0.0f;
       prev_rl_action = 0.0f;
