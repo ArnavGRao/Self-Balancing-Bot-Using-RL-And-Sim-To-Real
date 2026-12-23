@@ -1,0 +1,52 @@
+{
+  "session_id": 21,
+  "timestamp": "2026-12-23 21:58:50",
+  "stage": "ACTIVE_RL",
+  "observation": "ACTIVE_RL",
+  "events": [
+    "EVENT:TRIP:STALL"
+  ],
+  "samples": 1161,
+  "timing": {
+    "samples": 1161,
+    "duration_s": 11.6,
+    "effective_hz": 100.0,
+    "dt_us_mean": 10000.5,
+    "dt_us_p95": 10002.0,
+    "dt_us_max": 10003.0,
+    "dropped_packets": 0
+  },
+  "params": {
+    "TP": -3.648,
+    "DBL": 104,
+    "DBR": 88,
+    "DBLR": 26,
+    "DBRR": 20,
+    "PMAX": 140,
+    "SIGN": -1
+  },
+  "csv_columns": [
+    "t_ms",
+    "dt_us",
+    "raw_ax",
+    "raw_ay",
+    "raw_az",
+    "raw_gx",
+    "raw_gy",
+    "raw_gz",
+    "pitch_deg",
+    "gyro_pitch_dps",
+    "gyro_yaw_dps",
+    "rl_action",
+    "eff_L",
+    "eff_R",
+    "signed_pwm_L",
+    "signed_pwm_R",
+    "enc_delta_L",
+    "enc_delta_R",
+    "speed_L",
+    "speed_R",
+    "armed",
+    "tripped"
+  ]
+}

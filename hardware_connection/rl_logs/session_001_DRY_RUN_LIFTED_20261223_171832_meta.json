@@ -1,0 +1,52 @@
+{
+  "session_id": 1,
+  "timestamp": "2026-12-23 17:18:32",
+  "stage": "DRY_RUN_LIFTED",
+  "observation": "DRY_RUN_LIFTED",
+  "events": [
+    "EVENT:TRIP:TIPOVER"
+  ],
+  "samples": 1809,
+  "timing": {
+    "samples": 1809,
+    "duration_s": 18.08,
+    "effective_hz": 100.0,
+    "dt_us_mean": 10026.9,
+    "dt_us_p95": 10001.0,
+    "dt_us_max": 14148.0,
+    "dropped_packets": 0
+  },
+  "params": {
+    "TP": 1.275,
+    "DBL": 94,
+    "DBR": 82,
+    "DBLR": 24,
+    "DBRR": 22,
+    "PMAX": 140,
+    "SIGN": 1
+  },
+  "csv_columns": [
+    "t_ms",
+    "dt_us",
+    "raw_ax",
+    "raw_ay",
+    "raw_az",
+    "raw_gx",
+    "raw_gy",
+    "raw_gz",
+    "pitch_deg",
+    "gyro_pitch_dps",
+    "gyro_yaw_dps",
+    "rl_action",
+    "eff_L",
+    "eff_R",
+    "signed_pwm_L",
+    "signed_pwm_R",
+    "enc_delta_L",
+    "enc_delta_R",
+    "speed_L",
+    "speed_R",
+    "armed",
+    "tripped"
+  ]
+}
