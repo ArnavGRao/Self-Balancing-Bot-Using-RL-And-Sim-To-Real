@@ -49,7 +49,7 @@ Build rl_logger.py, collect passive drop and motor deadband logs, and record tet
 
 ### Sub-Phase 3A: Build rl_logger.py for 100 Hz Capture
 - [x] Write hardware_connection/rl_logger.py to connect to the ESP32 over Bluetooth SPP, send ARM/DISARM/LOG/CAL commands, and save timestamped 100 Hz CSV files plus JSON run metadata.
-- [ ] Verify no Bluetooth packet drops occur at 100 Hz (or switch to high-baud USB Serial logging if Bluetooth drops rows).
+- [x] Verify no Bluetooth packet drops occur at 100 Hz (or switch to high-baud USB Serial logging if Bluetooth drops rows).
 
 ### Sub-Phase 3B: Passive & Actuator Bench Logs (for World Calibration)
 - [ ] Record passive free-fall / gentle drop logs (motors disarmed, starting from 10°–20° tilt) to measure real chassis inertia and CoM height.

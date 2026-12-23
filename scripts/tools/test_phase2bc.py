@@ -142,6 +142,8 @@ def test_phase2c_drivers_and_safety_layers_complete() -> None:
     assert "inline void IRAM_ATTR" not in motors_text
     assert "static void IRAM_ATTR isrEncoderL" in motors_text
     assert "static void IRAM_ATTR isrEncoderR" in motors_text
+    assert "ENC_DEBOUNCE_US" in motors_text
+    assert "last_enc_us" in motors_text
 
     ino_text = (HW_DIR / "hardware_connection.ino").read_text(encoding="utf-8")
     for item in (

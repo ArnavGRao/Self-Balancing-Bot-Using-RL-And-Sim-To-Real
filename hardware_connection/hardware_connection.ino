@@ -242,6 +242,7 @@ void loop() {
     wheel_r.updateSpeed(dt_s);
     avg_wheel_speed_rad_s = 0.5f * (wheel_l.speed_rad_s + wheel_r.speed_rad_s);
     est_pos_m += avg_wheel_speed_rad_s * WHEEL_RADIUS_M * dt_s;
+    est_pos_m = constrain(est_pos_m, -3.0f, 3.0f);
 
     // 3. Push 5D observation into history buffer
     const float pitch_rad = (imu_state.pitch_deg - target_pitch) * DEG_TO_RAD_F;

@@ -31,6 +31,7 @@ static const unsigned long KICK_MS = 40;
 static const unsigned long STALL_TIMEOUT_MS = 2000;
 
 static const int ENCODER_SLOTS = 20;
+static const unsigned long ENC_DEBOUNCE_US = 2500;
 static const float WHEEL_RADIUS_M = 0.0325f;
 static const float RAD_PER_PULSE = (2.0f * 3.14159265f) / (float)ENCODER_SLOTS;
 
@@ -53,6 +54,7 @@ struct Wheel {
   volatile long enc_abs_pulses;
   volatile long enc_signed_pulses;
   volatile int8_t enc_dir;
+  volatile unsigned long last_enc_us;
   long prev_enc_abs;
   long prev_enc_signed;
   long enc_abs_delta;
@@ -130,6 +132,7 @@ struct Wheel {
     speed_rad_s = 0.0f;
     enc_abs_delta = 0;
     enc_signed_delta = 0;
+    last_enc_us = 0;
     prev_enc_abs = enc_abs_pulses;
     prev_enc_signed = enc_signed_pulses;
     stall_timer = now_ms;
@@ -144,19 +147,25 @@ extern int right_run_db;
 static Wheel wheel_l = {
     PIN_MOTOR_ENA, PIN_MOTOR_IN1, PIN_MOTOR_IN2, true,
     &left_start_db, &left_run_db, 0.0f, 0, 0, 0,
-    0, 0, 1, 0, 0, 0, 0, 0.0f, 0};
+    0, 0, 1, 0, 0, 0, 0, 0, 0.0f, 0};
 
 static Wheel wheel_r = {
     PIN_MOTOR_ENB, PIN_MOTOR_IN3, PIN_MOTOR_IN4, true,
     &right_start_db, &right_run_db, 0.0f, 0, 0, 0,
-    0, 0, 1, 0, 0, 0, 0, 0.0f, 0};
+    0, 0, 1, 0, 0, 0, 0, 0, 0.0f, 0};
 
 static void IRAM_ATTR isrEncoderL() {
+  unsigned long now_us = micros();
+  if ((now_us - wheel_l.last_enc_us) < ENC_DEBOUNCE_US) return;
+  wheel_l.last_enc_us = now_us;
   wheel_l.enc_abs_pulses++;
   wheel_l.enc_signed_pulses += wheel_l.enc_dir;
 }
 
 static void IRAM_ATTR isrEncoderR() {
+  unsigned long now_us = micros();
+  if ((now_us - wheel_r.last_enc_us) < ENC_DEBOUNCE_US) return;
+  wheel_r.last_enc_us = now_us;
   wheel_r.enc_abs_pulses++;
   wheel_r.enc_signed_pulses += wheel_r.enc_dir;
 }
