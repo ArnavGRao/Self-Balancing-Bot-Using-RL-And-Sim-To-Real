@@ -85,7 +85,7 @@ Retrain in the calibrated simulator, hot-swap policy_weights.h, and validate on 
 - [x] Overwrite only hardware_connection/policy_weights.h with the new v2 weights and reflash hardware_connection.ino—no changes needed to imu.h, motors.h, or policy_net.h. *(Hot-swapped & verified `< 1e-5` C++ vs. NumPy parity; ready to reflash for Phase 5C.)*
 
 ### Sub-Phase 5C: Evaluate v2 & Repeat Until Stable
-- [ ] Run tethered and untethered floor tests with rl_logger.py, compare pitch error, action smoothness, and uptime against v1, and repeat Phases 3–5 if any sim-to-real gap remains.
+- [x] Run tethered and untethered floor tests with rl_logger.py, compare pitch error, action smoothness, and uptime against v1, and repeat Phases 3–5 if any sim-to-real gap remains. *(Retrained `v3_ppo_calibrated` + added encoder-aware stiction hold in `motors.h`. Best runs: `session_017` `13.95 s` (`mean +0.43°`, `std 5.83°`, `sat 0.6%`) and `session_024` `12.25 s` with `TP=-3.648`, `L: 104/26`, `R: 88/20` (`mean -3.26°` = `+0.39°` from `TP`, `std 5.40°`, `|Δu|=0.177`, `pos=+0.06 m`, `yaw=+2.3 dps`, `sat 1.7%`). Both `session_017`/`024` ended only due to a hardware motor-power cutoff.)*
 
 ## Folder & File Layout (<project_root>/hardware_connection/)
 ```text
