@@ -18,7 +18,7 @@ The workflow is a loop: train in simulation, test in a second simulator (**Gazeb
 | **Extra Safety Cutoffs** | Stops if a wheel stalls for `2 s` or if the motion sensor fails `10` reads in a row | `motors.h`, `imu.h`, `hardware_connection.ino` |
 | **Motion Sensor (IMU)** | MPU6050 at `400 kHz` I2C, `44 Hz` filter, `98/2` blend (98% gyro + 2% gravity) | `imu.h`, `observations.py` |
 | **Wheel Speed Sensors** | Two LM393 optical encoders (`20` slots per turn, `2.5 ms` noise filter) | `motors.h` |
-| **Measured Deadbands** (minimum power to start / keep spinning) | Left: `104` start / `26` keep spinning · Right: `88` start / `20` keep spinning *(initial SysID baseline: `94/24`, `82/22`)* | `rl_params.json` |
+| **Measured Deadbands** (minimum power to start / keep spinning) | Left: `104` start / `26` keep spinning · Right: `88` start / `20` keep spinning *(varies with battery voltage / charge level)* | `rl_params.json` |
 
 ### ESP32 Pin Wiring (NodeMCU ESP-32S)
 
@@ -162,7 +162,7 @@ Every version kept the same core scores: staying upright (`upright_weight = 2.0`
 - **Wheel Sensor Filter**: Added a `2.5 ms` ignore window (debounce) on the LM393 sensors to block electrical chatter, and capped estimated distance at `±3.0 m`.
 - **Real-World Test Runs**:
   - **Free-fall drops** (`session_002`, `session_003`): Motors off, dropped from `-15°` and `-18°` to measure how the body naturally tips.
-  - **Motor start tests**: Initially measured `L: 94/24`, `R: 82/22` PWM; later tuned to `L: 104/26`, `R: 88/20` PWM with target pitch `TP = -3.648°`.
+  - **Motor start tests**: Tuned to `L: 104/26`, `R: 88/20` PWM with target pitch `TP = -3.648°` *(motor start power varies with battery voltage depending on charge level)*.
   - **First tethered `v1` run** (`session_007`): Balanced for the full **6.00 seconds** at `100.0 Hz` with `0` lost rows and only `-0.11 m` net drift.
   - **Best tethered `v3` runs** (after stiction-hold fix):
     - `session_017`: Balanced for **13.95 seconds** (`mean pitch = +0.43°`, `std = 5.83°`, `0.6%` PWM saturation, `+2.6 dps` yaw).
