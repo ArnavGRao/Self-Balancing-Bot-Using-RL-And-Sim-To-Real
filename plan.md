@@ -48,7 +48,7 @@ Create the modular hardware_connection/ subfolder, export v1 weights to C++, wir
 Build rl_logger.py, collect passive drop and motor deadband logs, and record tethered v1 balancing runs.
 
 ### Sub-Phase 3A: Build rl_logger.py for 100 Hz Capture
-- [ ] Write hardware_connection/rl_logger.py to connect to the ESP32 over Bluetooth SPP, send ARM/DISARM/LOG/CAL commands, and save timestamped 100 Hz CSV files plus JSON run metadata.
+- [x] Write hardware_connection/rl_logger.py to connect to the ESP32 over Bluetooth SPP, send ARM/DISARM/LOG/CAL commands, and save timestamped 100 Hz CSV files plus JSON run metadata.
 - [ ] Verify no Bluetooth packet drops occur at 100 Hz (or switch to high-baud USB Serial logging if Bluetooth drops rows).
 
 ### Sub-Phase 3B: Passive & Actuator Bench Logs (for World Calibration)
