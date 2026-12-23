@@ -27,6 +27,7 @@ static const int PWM_MAX_LIMIT = 230;
 
 static const float MAX_SLEW_STEP = 20.0f;
 static const float EFFORT_ZERO_ZONE = 1.0f;
+static const float STICTION_SPEED_THRESH_RAD_S = 1.5f;
 static const unsigned long KICK_MS = 40;
 static const unsigned long STALL_TIMEOUT_MS = 2000;
 
@@ -94,8 +95,13 @@ struct Wheel {
 
     int pwm = 0;
     if (d != 0) {
-      int db = (now_ms - dir_since < KICK_MS) ? max(*start_db, *run_db) : *run_db;
-      pwm = constrain(db + (int)fabsf(effort), 0, pwm_cap);
+      const bool stiction_hold =
+          (now_ms - dir_since < KICK_MS) ||
+          (has_encoder && fabsf(speed_rad_s) < STICTION_SPEED_THRESH_RAD_S);
+      const int db = stiction_hold ? max(*start_db, *run_db) : *run_db;
+      const float frac = (headroom > 0.0f) ? constrain(fabsf(effort) / headroom, 0.0f, 1.0f) : 0.0f;
+      const int span = max(pwm_cap - db, 0);
+      pwm = constrain(db + (int)(frac * (float)span), 0, pwm_cap);
     }
     apply(d, pwm);
   }
