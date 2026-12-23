@@ -52,8 +52,9 @@ flowchart TD
     subgraph S3["Step 3: Test & Record Real Data"]
         ESP32 --> Bench["Drop &amp; Motor Start Tests<br/>(measure fall and wheel start power)"]
         ESP32 --> Tether["Tethered Floor Tests<br/>(safety string attached)"]
+        Tether --> Stable{"Balances<br/>stably?"}
         Bench --> Logger["100 Hz Bluetooth Recorder<br/>(rl_logger.py → CSV + JSON)"]
-        Tether --> Logger
+        Stable -->|"No (still improving)"| Logger
     end
 
     subgraph S4["Step 4: Tune the Simulator (SysID)"]
@@ -62,6 +63,7 @@ flowchart TD
     end
 
     Calib -.->|"Step 5: Update simulator<br/>&amp; retrain (v2 → v3)"| Env
+    Stable -->|"Yes"| Final(["Final Model<br/>(v3_ppo_calibrated)"])
 ```
 
 ### Workflow (Explanation of the Above)
