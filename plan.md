@@ -78,11 +78,11 @@ Use SysID (System Identification—measuring real robot behavior to tune a simul
 Retrain in the calibrated simulator, hot-swap policy_weights.h, and validate on the physical robot.
 
 ### Sub-Phase 5A: Retrain v2 in Calibrated Isaac Lab
-- [ ] Retrain the PPO Asymmetric Actor-Critic (or compare against SAC / FastTD3) on Colab via MCP using the calibrated World Model and tightened, realistic randomization ranges.
-- [ ] If v1 showed stiction jitter near 0°, increase the action-smoothness penalty and ensure the simulated deadband/kick transition matches the calibrated motor model.
+- [x] Retrain the PPO Asymmetric Actor-Critic (or compare against SAC / FastTD3) on Colab via MCP using the calibrated World Model and tightened, realistic randomization ranges. *(Trained `v2_ppo_sysid`, 500 iters, 1,536 envs on Colab L4 in 07:15; full `1.0` curriculum, `ep_len=1415.6`, `action_rate=-0.0456`, `tip_over=0.0`.)*
+- [x] If v1 showed stiction jitter near 0°, increase the action-smoothness penalty and ensure the simulated deadband/kick transition matches the calibrated motor model. *(Raised `action_rate_penalty_weight` to `-0.45` and `deadband_residual_pwm_range` to `(0.0, 10.0)`.)*
 
 ### Sub-Phase 5B: Hot-Swap policy_weights.h & Reflash
-- [ ] Overwrite only hardware_connection/policy_weights.h with the new v2 weights and reflash hardware_connection.ino—no changes needed to imu.h, motors.h, or policy_net.h.
+- [x] Overwrite only hardware_connection/policy_weights.h with the new v2 weights and reflash hardware_connection.ino—no changes needed to imu.h, motors.h, or policy_net.h. *(Hot-swapped & verified `< 1e-5` C++ vs. NumPy parity; ready to reflash for Phase 5C.)*
 
 ### Sub-Phase 5C: Evaluate v2 & Repeat Until Stable
 - [ ] Run tethered and untethered floor tests with rl_logger.py, compare pitch error, action smoothness, and uptime against v1, and repeat Phases 3–5 if any sim-to-real gap remains.

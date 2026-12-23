@@ -20,7 +20,7 @@ from scripts.tools.export_policy_header import (  # noqa: E402
 )
 
 HW_DIR = PROJECT_ROOT / "hardware_connection"
-DEFAULT_NPZ = PROJECT_ROOT / "checkpoints" / "v1_ppo_pos_strong" / "actor_weights.npz"
+DEFAULT_NPZ = PROJECT_ROOT / "checkpoints" / "v2_ppo_sysid" / "actor_weights.npz"
 
 
 def test_export_policy_header_and_weights_structure(tmp_path: Path) -> None:
